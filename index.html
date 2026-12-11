@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joyce Floral — Handcrafted Bouquets &amp; Floral Gifts</title>
+  <style>
+    :root {
+      --bg: #fdfaf7;
+      --surface: #ffffff;
+      --ink: #251c1d;
+      --muted: #6b5b5e;
+      --rose: #b84a62;
+      --rose-dark: #8f3247;
+      --blush: #f7e6ea;
+      --border: #eadce0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(253, 250, 247, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--rose-dark);
+      text-decoration: none;
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--rose); }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    .hero {
+      background: linear-gradient(135deg, var(--blush), #fff);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      margin-bottom: 36px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      max-width: 620px;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--rose);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn:hover { background: var(--rose-dark); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--rose-dark);
+      border: 1px solid var(--border);
+    }
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .filter-btn.active {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: var(--blush);
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .price {
+      font-weight: 700;
+      color: var(--rose-dark);
+    }
+    .muted { color: var(--muted); font-size: 0.92rem; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+    .estimator-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    select, input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      max-width: 440px;
+      width: calc(100% - 32px);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+    pre {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px;
+      white-space: pre-wrap;
+      font-size: 0.88rem;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top">Joyce Floral</a>
+      <nav class="nav-links">
+        <a href="#catalog">Bouquets</a>
+        <a href="#estimator">Estimator</a>
+        <a href="#order">How to Order &amp; Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Handcrafted Bouquets Made for Every Milestone</h1>
+      <p>Fresh-looking floral arrangements, sunflowers, roses, lilies, and LED keepsakes wrapped with care for birthdays, graduations, and everyday surprises.</p>
+      <a class="btn" href="#catalog">Browse Catalog</a>
+    </section>
+
+    <section id="catalog">
+      <h2>Featured Bouquets</h2>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="catalogGrid"></div>
+    </section>
+
+    <section class="panel" id="estimator">
+      <h2>Quick Order Estimator</h2>
+      <div class="estimator-grid">
+        <div>
+          <label for="estBouquet">Bouquet</label>
+          <select id="estBouquet"></select>
+        </div>
+        <div>
+          <label for="estQty">Quantity</label>
+          <input id="estQty" type="number" min="1" value="1" />
+        </div>
+        <div>
+          <label for="estAddon">Add-on</label>
+          <select id="estAddon">
+            <option value="0">None (₱0)</option>
+            <option value="80">Message Card &amp; Ribbon (₱80)</option>
+            <option value="180">Fairy Lights Wrap (₱180)</option>
+          </select>
+        </div>
+        <div>
+          <button class="btn" type="button" id="estBtn">Inquire Estimate</button>
+        </div>
+      </div>
+      <p class="muted" id="estTotal" style="margin-top:14px;"></p>
+    </section>
+
+    <section class="panel" id="order">
+      <h2>How to Order &amp; Contact</h2>
+      <p class="muted">Send your bouquet choice, preferred delivery/pickup date, and dedication note at least 1–2 days ahead for rush slots.</p>
+      <ul>
+        <li><strong>Facebook / Messenger:</strong> @JoyceFloralPH (replace with your page handle)</li>
+        <li><strong>SMS / Viber:</strong> +63 900 000 0000 (replace with your active number)</li>
+        <li><strong>Pickup / Local Delivery:</strong> Barugo, Leyte &amp; nearby areas</li>
+      </ul>
+    </section>
+  </main>
+
+  <dialog id="inquiryDialog">
+    <h3 style="margin-top:0;">Order Inquiry Summary</h3>
+    <pre id="summaryText"></pre>
+    <div class="row">
+      <button class="btn" type="button" id="copyBtn">Copy Summary</button>
+      <button class="btn btn-secondary" type="button" id="closeBtn">Close</button>
+    </div>
+  </dialog>
+
+  <script>
+    const CATALOG = [
+      { id: 'sunflower-blush', name: 'Sunflower & Blush Mix', category: 'sunflowers', price: 699, img: 'assets/sunflower-blush.jpg' },
+      { id: 'solo-sunflower', name: 'Solo Sunshine Wrap', category: 'sunflowers', price: 349, img: 'assets/solo-sunflower.jpg' },
+      { id: 'crimson-roses', name: 'Crimson Roses Classic', category: 'roses', price: 799, img: 'assets/crimson-roses.jpg' },
+      { id: 'magenta-roses', name: 'Magenta Roses Bouquet', category: 'roses', price: 649, img: 'assets/magenta-roses.jpg' },
+      { id: 'graduation-lily', name: 'Graduation Lily Wrap', category: 'lilies', price: 899, img: 'assets/graduation-lily.jpg' },
+      { id: 'lily-tulip-pink', name: 'Pink Lily & Tulip Set', category: 'lilies', price: 849, img: 'assets/lily-tulip-pink.jpg' },
+      { id: 'pink-gerbera', name: 'Blush Gerbera Charm', category: 'mixed', price: 599, img: 'assets/pink-gerbera.jpg' },
+      { id: 'butterfly-led', name: 'Butterfly LED Keepsake', category: 'special', price: 950, img: 'assets/butterfly-led.jpg' }
+    ];
+
+    const CATEGORIES = ['all', 'sunflowers', 'roses', 'lilies', 'mixed', 'special'];
+    let activeCategory = 'all';
+
+    const filtersEl = document.getElementById('filters');
+    const gridEl = document.getElementById('catalogGrid');
+    const estBouquetEl = document.getElementById('estBouquet');
+    const estQtyEl = document.getElementById('estQty');
+    const estAddonEl = document.getElementById('estAddon');
+    const estTotalEl = document.getElementById('estTotal');
+    const dialogEl = document.getElementById('inquiryDialog');
+    const summaryEl = document.getElementById('summaryText');
+
+    function formatPeso(amount) {
+      return '₱' + Number(amount).toLocaleString('en-PH');
+    }
+
+    function openSummary(text) {
+      summaryEl.textContent = text;
+      dialogEl.showModal();
+    }
+
+    function renderFilters() {
+      filtersEl.innerHTML = '';
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'filter-btn' + (cat === activeCategory ? ' active' : '');
+        btn.textContent = cat === 'all' ? 'All' : cat.charAt(0).toUpperCase() + cat.slice(1);
+        btn.addEventListener('click', () => {
+          activeCategory = cat;
+          renderFilters();
+          renderCatalog();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderCatalog() {
+      const items = activeCategory === 'all'
+        ? CATALOG
+        : CATALOG.filter((item) => item.category === activeCategory);
+
+      gridEl.innerHTML = '';
+      items.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" onerror="this.style.border='2px solid #b91c1c'; this.alt='Missing: '+this.src;" />
+          <div class="card-body">
+            <strong>${item.name}</strong>
+            <span class="price">${formatPeso(item.price)}</span>
+            <button class="btn" type="button">Inquire</button>
+          </div>
+        `;
+        card.querySelector('button').addEventListener('click', () => {
+          openSummary(`Joyce Floral Order Inquiry\nItem: ${item.name}\nEstimated Price: ${formatPeso(item.price)}`);
+        });
+        gridEl.appendChild(card);
+      });
+    }
+
+    function populateEstimator() {
+      estBouquetEl.innerHTML = CATALOG.map(
+        (item) => `<option value="${item.id}">${item.name} (${formatPeso(item.price)})</option>`
+      ).join('');
+      updateEstimate();
+    }
+
+    function updateEstimate() {
+      const item = CATALOG.find((c) => c.id === estBouquetEl.value) || CATALOG[0];
+      const qty = Math.max(1, parseInt(estQtyEl.value, 10) || 1);
+      const addon = parseInt(estAddonEl.value, 10) || 0;
+      const total = item.price * qty + addon;
+      estTotalEl.textContent = `Estimated Total: ${formatPeso(total)} (${qty} × ${item.name} + ${formatPeso(addon)} add-on)`;
+      return { item, qty, addon, total };
+    }
+
+    estBouquetEl.addEventListener('change', updateEstimate);
+    estQtyEl.addEventListener('input', updateEstimate);
+    estAddonEl.addEventListener('change', updateEstimate);
+
+    document.getElementById('estBtn').addEventListener('click', () => {
+      const { item, qty, addon, total } = updateEstimate();
+      openSummary(
+        `Joyce Floral Order Inquiry\nItem: ${item.name}\nQuantity: ${qty}\nAdd-on: ${formatPeso(addon)}\nEstimated Total: ${formatPeso(total)}`
+      );
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(summaryEl.textContent);
+      document.getElementById('copyBtn').textContent = 'Copied!';
+      setTimeout(() => { document.getElementById('copyBtn').textContent = 'Copy Summary'; }, 1500);
+    });
+
+    document.getElementById('closeBtn').addEventListener('click', () => dialogEl.close());
+
+    renderFilters();
+    renderCatalog();
+    populateEstimator();
+  </script>
+</body>
+</html>

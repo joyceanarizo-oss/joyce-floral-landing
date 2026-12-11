@@ -1,0 +1,8 @@
+{
+  "name": "joyce-floral-landing",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check:html": "node -e \"const fs=require('fs'); const html=fs.readFileSync('index.html','utf8'); if(!html.includes('</html>') || !html.includes('Joyce Floral')) process.exit(1); console.log('HTML check passed');\""
+  }
+}
